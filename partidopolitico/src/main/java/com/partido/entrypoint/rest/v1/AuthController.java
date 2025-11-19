@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import java.security.Principal; // Importa esto
+import java.security.Principal; 
 
 @RestController
 @RequestMapping("/auth")
@@ -72,7 +72,7 @@ public class AuthController {
     }
 
     // --- MÉTODO CAMBIO DE CONTRASEÑA (Recordar Contraseña) ---
-    // Nota: La ruta completa será /auth/change-password
+  
     @PostMapping("/change-password")
     public ResponseEntity<String> changePassword(
         @RequestBody @Valid ChangePasswordRequest request, 
@@ -81,7 +81,7 @@ public class AuthController {
         // 'Principal' obtiene el email del usuario logueado desde el JWT
         String emailUsuarioLogueado = principal.getName(); 
         
-        // CORREGIDO: Usar 'usuarioUseCase' en lugar de 'usuarioService'
+        /
         try {
             usuarioUseCase.changePassword(
                 emailUsuarioLogueado, 

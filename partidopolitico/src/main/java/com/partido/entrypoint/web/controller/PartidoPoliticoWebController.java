@@ -17,7 +17,7 @@ public class PartidoPoliticoWebController {
         this.service = service;
     }
 
-    // Redirección desde la raíz
+   
     @GetMapping("/")
     public String root() {
         return "redirect:/partidos";

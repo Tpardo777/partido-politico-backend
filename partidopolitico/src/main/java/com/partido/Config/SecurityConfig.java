@@ -21,12 +21,10 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 public class SecurityConfig {
 
-    // --- ¡ARREGLO! ---
-    // El constructor SÓLO necesita el repositorio
+  
     private final UsuarioRepositoryPort usuarioRepository;
 
-    // --- ¡ARREGLO! ---
-    // El constructor ahora SÓLO recibe 'UsuarioRepositoryPort'.
+   
     public SecurityConfig(UsuarioRepositoryPort usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
     }
@@ -45,17 +43,17 @@ public class SecurityConfig {
                 .requestMatchers("/swagger-ui/**").permitAll()
                 .requestMatchers("/v3/api-docs/**").permitAll()
                 .requestMatchers("/auth/login").permitAll()
-                .requestMatchers("/auth/forgot-password").permitAll() // <-- AÑADIDA
-                .requestMatchers("/auth/reset-password").permitAll() //
-                .requestMatchers("/api/v1/usuarios").permitAll() // <-- (Temporal)
-                .requestMatchers("/h2-console/**").permitAll() // <-- ¡AÑADE ESTA LÍNEA!
+                .requestMatchers("/auth/forgot-password").permitAll() 
+                .requestMatchers("/auth/reset-password").permitAll() 
+                .requestMatchers("/api/v1/usuarios").permitAll() 
+                .requestMatchers("/h2-console/**").permitAll() 
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> 
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
             .authenticationProvider(authenticationProvider) 
-            // 2. Usa el filtro que recibiste como parámetro
+
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class); 
 
         return http.build();
@@ -68,7 +66,7 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService() {
-        // Este método usa 'usuarioRepository' (que SÍ está en el constructor)
+        
         return email -> usuarioRepository.findByEmail(email) 
             .map(usuario -> new org.springframework.security.core.userdetails.User(
                     usuario.getEmail(),
