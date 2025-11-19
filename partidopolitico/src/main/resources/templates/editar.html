@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Partido Político</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-8">
+
+<h1 class="text-3xl font-bold text-blue-700 mb-6">Editar Partido Político</h1>
+
+<form th:action="@{'/partidos/editar/' + ${partido.id}}"
+      th:object="${partido}" method="post"
+      class="bg-white p-6 rounded shadow-lg max-w-2xl mx-auto">
+
+    <input type="hidden" th:field="*{id}">
+
+    <div class="grid grid-cols-2 gap-4">
+
+        <!-- mismos campos que crear.html -->
+
+        <div>
+            <label class="font-semibold">Nombre</label>
+            <input type="text" th:field="*{nombre}" class="w-full border p-2 rounded">
+        </div>
+
+        <div>
+            <label class="font-semibold">Eslogan</label>
+            <input type="text" th:field="*{eslogan}" class="w-full border p-2 rounded">
+        </div>
+
+        <div>
+            <label class="font-semibold">Presidente</label>
+            <input type="text" th:field="*{presidente}" class="w-full border p-2 rounded">
+        </div>
+
+        <div>
+            <label class="font-semibold">Secretario</label>
+            <input type="text" th:field="*{secretario}" class="w-full border p-2 rounded">
+        </div>
+
+        <div>
+            <label class="font-semibold">Tesorero</label>
+            <input type="text" th:field="*{tesorero}" class="w-full border p-2 rounded">
+        </div>
+
+        <div>
+            <label class="font-semibold">País</label>
+            <input type="text" th:field="*{pais}" class="w-full border p-2 rounded">
+        </div>
+
+        <div>
+            <label class="font-semibold"># Presidentes</label>
+            <input type="number" th:field="*{numPresidentes}" class="w-full border p-2 rounded">
+        </div>
+
+        <div>
+            <label class="font-semibold"># Gobernadores</label>
+            <input type="number" th:field="*{numGobernadores}" class="w-full border p-2 rounded">
+        </div>
+
+        <div>
+            <label class="font-semibold"># Alcaldes</label>
+            <input type="number" th:field="*{numAlcaldes}" class="w-full border p-2 rounded">
+        </div>
+
+        <div>
+            <label class="font-semibold"># Concejales</label>
+            <input type="number" th:field="*{numConcejales}" class="w-full border p-2 rounded">
+        </div>
+
+        <div>
+            <label class="font-semibold"># Congresistas</label>
+            <input type="number" th:field="*{numCongresistas}" class="w-full border p-2 rounded">
+        </div>
+
+    </div>
+
+    <div class="mt-6 flex justify-between">
+        <a href="/partidos"
+           class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600">
+            Cancelar
+        </a>
+
+        <button type="submit"
+                class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+            Actualizar
+        </button>
+    </div>
+
+</form>
+
+</body>
+</html>

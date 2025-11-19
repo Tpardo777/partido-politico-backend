@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Partidos Políticos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-8">
+
+<h1 class="text-3xl font-bold mb-6 text-blue-700">Partidos Políticos</h1>
+
+<a href="/partidos/crear"
+   class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+    Crear Partido
+</a>
+
+<div class="mt-6 bg-white shadow rounded-lg p-4">
+    <table class="w-full table-auto">
+        <thead>
+        <tr class="bg-gray-200">
+            <th class="p-2">Nombre</th>
+            <th class="p-2">Presidente</th>
+            <th class="p-2">País</th>
+            <th class="p-2">Opciones</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="p : ${lista}" class="border-b">
+            <td class="p-2" th:text="${p.nombre}"></td>
+            <td class="p-2" th:text="${p.presidente}"></td>
+            <td class="p-2" th:text="${p.pais}"></td>
+            <td class="p-2">
+                <a th:href="@{'/partidos/editar/' + ${p.id}}"
+                   class="text-blue-600 hover:underline mr-4">
+                    Editar
+                </a>
+
+                <a th:href="@{'/partidos/eliminar/' + ${p.id}}"
+                   class="text-red-600 hover:underline">
+                    Eliminar
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
