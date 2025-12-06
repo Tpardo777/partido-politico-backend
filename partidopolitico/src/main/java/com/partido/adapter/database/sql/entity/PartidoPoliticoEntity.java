@@ -11,7 +11,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "partido_politico")
+@Table(name = "partidos")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

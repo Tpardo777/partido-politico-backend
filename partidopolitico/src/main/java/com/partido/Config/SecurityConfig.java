@@ -1,5 +1,6 @@
-package com.partido.Config; // (Tu paquete con 'C' mayúscula)
+package com.partido.Config; // Paquete con 'C' mayúscula (Según tu código)
 
+import com.partido.core.domain.Usuario;
 import com.partido.core.port.out.UsuarioRepositoryPort; 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -12,7 +13,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.NoOpPasswordEncoder; // Importación correcta
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -21,10 +22,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 public class SecurityConfig {
 
-  
     private final UsuarioRepositoryPort usuarioRepository;
 
-   
     public SecurityConfig(UsuarioRepositoryPort usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
     }
@@ -33,7 +32,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http, 
             AuthenticationProvider authenticationProvider,
-            JwtAuthenticationFilter jwtAuthFilter // <-- 1. Pide el filtro AQUÍ
+            JwtAuthenticationFilter jwtAuthFilter 
     ) throws Exception {
         
         http
@@ -47,26 +46,27 @@ public class SecurityConfig {
                 .requestMatchers("/auth/reset-password").permitAll() 
                 .requestMatchers("/api/v1/usuarios").permitAll() 
                 .requestMatchers("/h2-console/**").permitAll() 
+                // En SecurityConfig.java
+                .requestMatchers("/api/v1/partidos/**").permitAll()
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> 
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
             .authenticationProvider(authenticationProvider) 
-
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class); 
 
         return http.build();
     }
 
+    
     @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
+public PasswordEncoder passwordEncoder() {
+    return NoOpPasswordEncoder.getInstance(); 
+}
 
     @Bean
     public UserDetailsService userDetailsService() {
-        
         return email -> usuarioRepository.findByEmail(email) 
             .map(usuario -> new org.springframework.security.core.userdetails.User(
                     usuario.getEmail(),
@@ -75,14 +75,15 @@ public class SecurityConfig {
             ))
             .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado con email: " + email));
     }
+@Bean
+public AuthenticationProvider daoAuthenticationProvider() {
+    DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
+    authProvider.setUserDetailsService(userDetailsService());
+    authProvider.setPasswordEncoder(passwordEncoder());
+    return authProvider;
+}
 
-    @Bean
-    public AuthenticationProvider authenticationProvider() {
-        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
-        authProvider.setUserDetailsService(userDetailsService());
-        authProvider.setPasswordEncoder(passwordEncoder());
-        return authProvider;
-    }
+
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {

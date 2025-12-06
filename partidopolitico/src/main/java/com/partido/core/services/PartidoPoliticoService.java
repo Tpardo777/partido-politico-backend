@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
+
 // ¡AQUÍ ESTÁ EL ARREGLO PRINCIPAL!
 public class PartidoPoliticoService implements PartidoPoliticoUseCase {
 

@@ -81,7 +81,7 @@ public class AuthController {
         // 'Principal' obtiene el email del usuario logueado desde el JWT
         String emailUsuarioLogueado = principal.getName(); 
         
-        /
+        //
         try {
             usuarioUseCase.changePassword(
                 emailUsuarioLogueado, 

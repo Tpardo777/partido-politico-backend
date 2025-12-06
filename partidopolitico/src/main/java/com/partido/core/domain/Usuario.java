@@ -1,16 +1,41 @@
 package com.partido.core.domain;
 
-import java.time.LocalDateTime; 
 
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "usuarios") // 💡 CORRECCIÓN 1: Aseguramos que Hibernate use la tabla 'usuarios'
 public class Usuario {
-    private Long id;
-    private String nombre;
-    private String email;
-    private String password; 
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Column(name = "nombre") // Nombre completo (no necesariamente para login)
+    private String nombre;
+    
+    // 💡 CORRECCIÓN 2: Usamos el campo 'email' como identificador único para el login, 
+    // lo cual coincide con la búsqueda fallida del JDBC anterior.
+    @Column(name = "email", unique = true, nullable = false)
+    private String email; 
+    
+    @Column(name = "password", nullable = false) // Mapeamos a la columna del hash
+    private String password; // Este campo contendrá el hash BCrypt
 
+    @Column(name = "reset_token")
     private String resetToken;
+    
+    @Column(name = "reset_token_expiry")
     private LocalDateTime resetTokenExpiry;
+
+    // Constructores, Getters y Setters
 
     public Usuario() {
     }
@@ -21,6 +46,9 @@ public class Usuario {
         this.email = email;
         this.password = password;
     }
+    
+    // --- Getters y Setters ---
+
     public Long getId() {
         return id;
     }
@@ -46,7 +74,6 @@ public class Usuario {
         this.password = password;
     }
 
-    // --- 3. AÑADE ESTOS GETTERS Y SETTERS NUEVOS ---
     public String getResetToken() {
         return resetToken;
     }

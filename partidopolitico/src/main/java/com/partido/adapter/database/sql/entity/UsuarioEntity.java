@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "usuario") // Nombre de la tabla en la BD
+@Table(name = "usuarios") // Nombre de la tabla en la BD
 public class UsuarioEntity {
 
     @Id
